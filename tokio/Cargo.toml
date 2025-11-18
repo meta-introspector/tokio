@@ -32,7 +32,7 @@ full = [
   "io-std",
   "macros",
   "net",
-  "parking_lot",
+#  "parking_lot",
   "process",
   "rt",
   "rt-multi-thread",
@@ -87,82 +87,86 @@ time = []
 # Unstable feature. Requires `--cfg tokio_unstable` to enable.
 io-uring = ["dep:io-uring", "libc", "mio/os-poll", "mio/os-ext", "dep:slab"]
 # Unstable feature. Requires `--cfg tokio_unstable` to enable.
-taskdump = ["dep:backtrace"]
+taskdump = [
+#"dep:backtrace"
+]
 
 [dependencies]
 tokio-macros = { version = "~2.6.0", path = "../tokio-macros", optional = true }
 
-pin-project-lite = "0.2.11"
+pin-project-lite.workspace=true # = "0.2.11"
 
 # Everything else is optional...
-bytes = { version = "1.2.1", optional = true }
-mio = { version = "1.0.1", optional = true, default-features = false }
-parking_lot = { version = "0.12.0", optional = true }
+bytes = { workspace=true, version = "1.2.1", optional = true }
+mio = { workspace=true, version = "1.0.1", optional = true, default-features = false }
+#parking_lot = { workspace=true, version = "0.12.0", optional = true }
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
-socket2 = { version = "0.6.0", optional = true, features = ["all"] }
+socket2 = { workspace=true, version = "0.6.0", optional = true, features = ["all"] }
 
 # Currently unstable. The API exposed by these features may be broken at any time.
 # Requires `--cfg tokio_unstable` to enable.
 [target.'cfg(tokio_unstable)'.dependencies]
-tracing = { version = "0.1.29", default-features = false, features = ["std"], optional = true } # Not in full
+tracing = { workspace=true, version = "0.1.29", default-features = false, features = ["std"], optional = true } # Not in full
 
 # Currently unstable. The API exposed by these features may be broken at any time.
 # Requires `--cfg tokio_unstable` to enable.
 [target.'cfg(all(tokio_unstable, target_os = "linux"))'.dependencies]
-io-uring = { version = "0.7.6", default-features = false, optional = true }
-libc = { version = "0.2.168", optional = true }
-mio = { version = "1.0.1", default-features = false, features = ["os-poll", "os-ext"], optional = true }
-slab = { version = "0.4.9", optional = true }
-backtrace = { version = "0.3.58", optional = true }
+io-uring = { workspace=true, version = "0.7.6", default-features = false, optional = true }
+libc = { workspace=true, version = "0.2.168", optional = true }
+mio = { workspace=true, version = "1.0.1", default-features = false, features = ["os-poll", "os-ext"], optional = true }
+slab = { workspace=true, version = "0.4.9", optional = true }
+#backtrace = { workspace=true, version = "0.3.58", optional = true }
 
 [target.'cfg(unix)'.dependencies]
-libc = { version = "0.2.168", optional = true }
-signal-hook-registry = { version = "1.1.1", optional = true }
+libc = { workspace=true, version = "0.2.168", optional = true }
+signal-hook-registry = { workspace=true, version = "1.1.1", optional = true }
 
 [target.'cfg(unix)'.dev-dependencies]
-libc = { version = "0.2.168" }
-nix = { version = "0.29.0", default-features = false, features = ["aio", "fs", "socket"] }
+libc = { workspace=true, version = "0.2.168" }
+nix = { workspace=true, version = "0.29.0", default-features = false, features = ["aio", "fs", "socket"] }
 
 [target.'cfg(windows)'.dependencies.windows-sys]
 version = "0.61"
 optional = true
+workspace=true
 
 [target.'cfg(windows)'.dev-dependencies.windows-sys]
 version = "0.61"
+workspace=true
 features = [
   "Win32_Foundation",
   "Win32_Security_Authorization",
 ]
 
 [dev-dependencies]
-tokio-test = { version = "0.4.0", path = "../tokio-test" }
-tokio-stream = { version = "0.1", path = "../tokio-stream" }
-tokio-util = { version = "0.7", path = "../tokio-util", features = ["rt"] }
-futures = { version = "0.3.0", features = ["async-await"] }
-mockall = "0.13.0"
-async-stream = "0.3"
-futures-concurrency = "7.6.3"
+tokio-test = {workspace=true,  version = "0.4.0", path = "../tokio-test" }
+tokio-stream = { workspace=true, version = "0.1", path = "../tokio-stream" }
+tokio-util = { workspace=true, version = "0.7", path = "../tokio-util", features = ["rt"] }
+futures = { workspace=true, version = "0.3.0", features = ["async-await"] }
+mockall.workspace=true #,  = "0.13.0"
+async-stream.workspace=true# = "0.3"
+futures-concurrency.workspace=true# = "7.6.3"
 
 [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
-socket2 = "0.6.0"
-tempfile = "3.1.0"
-proptest = "1"
+socket2.workspace=true# = "0.6.0"
+tempfile.workspace=true# = "3.1.0"
+proptest.workspace=true# = "1"
 
 [target.'cfg(not(all(target_family = "wasm", target_os = "unknown")))'.dev-dependencies]
-rand = "0.9"
+rand.workspace=true# = "0.9"
 
 [target.'cfg(all(target_family = "wasm", not(target_os = "wasi")))'.dev-dependencies]
-wasm-bindgen-test = "0.3.0"
+wasm-bindgen-test.workspace=true# = "0.3.0"
 
 [target.'cfg(target_os = "freebsd")'.dev-dependencies]
-mio-aio = { version = "1", features = ["tokio"] }
+mio-aio.workspace=true# = { version = "1", features = ["tokio"] }
 
 [target.'cfg(loom)'.dev-dependencies]
-loom = { version = "0.7", features = ["futures", "checkpoint"] }
+loom.workspace=true# = { version = "0.7", features = ["futures", "checkpoint"] }
 
 [target.'cfg(all(tokio_unstable, target_has_atomic = "64"))'.dev-dependencies]
-tracing-mock = "= 0.1.0-beta.1"
+tracing-mock.workspace=true# = "= 0.1.0-beta.1"
 
 [package.metadata.docs.rs]
 all-features = true
