@@ -159,8 +159,8 @@ rand.workspace=true# = "0.9"
 [target.'cfg(all(target_family = "wasm", not(target_os = "wasi")))'.dev-dependencies]
 wasm-bindgen-test.workspace=true# = "0.3.0"
 
-[target.'cfg(target_os = "freebsd")'.dev-dependencies]
-mio-aio.workspace=true# = { version = "1", features = ["tokio"] }
+#[target.'cfg(target_os = "freebsd")'.dev-dependencies]
+#mio-aio.workspace=true# = { version = "1", features = ["tokio"] }
 
 [target.'cfg(loom)'.dev-dependencies]
 loom.workspace=true# = { version = "0.7", features = ["futures", "checkpoint"] }
