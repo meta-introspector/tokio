@@ -40,7 +40,6 @@ full = [
   "sync",
   "time",
 ]
-
 fs = []
 io-util = ["bytes"]
 # stdin, stdout, stderr
@@ -156,8 +155,8 @@ proptest.workspace=true# = "1"
 [target.'cfg(not(all(target_family = "wasm", target_os = "unknown")))'.dev-dependencies]
 rand.workspace=true# = "0.9"
 
-[target.'cfg(all(target_family = "wasm", not(target_os = "wasi")))'.dev-dependencies]
-wasm-bindgen-test.workspace=true# = "0.3.0"
+#[target.'cfg(all(target_family = "wasm", not(target_os = "wasi")))'.dev-dependencies]
+#wasm-bindgen-test.workspace=true# = "0.3.0"
 
 #[target.'cfg(target_os = "freebsd")'.dev-dependencies]
 #mio-aio.workspace=true# = { version = "1", features = ["tokio"] }
@@ -165,8 +164,8 @@ wasm-bindgen-test.workspace=true# = "0.3.0"
 [target.'cfg(loom)'.dev-dependencies]
 loom.workspace=true# = { version = "0.7", features = ["futures", "checkpoint"] }
 
-[target.'cfg(all(tokio_unstable, target_has_atomic = "64"))'.dev-dependencies]
-tracing-mock.workspace=true# = "= 0.1.0-beta.1"
+#[target.'cfg(all(tokio_unstable, target_has_atomic = "64"))'.dev-dependencies]
+#tracing-mock.workspace=true# = "= 0.1.0-beta.1"
 
 [package.metadata.docs.rs]
 all-features = true
